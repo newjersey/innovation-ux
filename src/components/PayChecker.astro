@@ -4,8 +4,8 @@
 const STEPS = [
   {
     id: 'unpaid-activity',
-    question: 'Is this a survey, or a self-guided test that takes 5 minutes or less?',
-    hint: 'Screeners, screening calls, and consent forms also count here.',
+    question: 'Is this a survey or a short self-guided test?',
+    hint: 'Screeners, screening calls, and consent forms also count here. The compensation guide says what counts as short.',
     yes: 'unpaid-activity',
   },
   {
@@ -29,7 +29,7 @@ const STEPS = [
   {
     id: 'review',
     question: 'Does any of these apply?',
-    hint: 'They or their employer supply goods or services to the agency you’re studying · They work for a county or town on the service you’re studying · You’ve paid them for research in the last 3 months',
+    hint: 'They or their employer supply goods or services to the agency you’re studying · They work for a county or town on the service you’re studying · You’ve paid them for research recently',
     yes: 'review',
   },
 ];
@@ -66,17 +66,19 @@ const RESULTS = {
       'Decide whether to pay them, and write down your decision and the reason in your compensation decision log.',
       'Exceptions are possible in limited circumstances. If you’re not sure, ask your director before they book.',
     ],
+    guide: true,
   },
   pay: {
     tone: 'success',
     title: 'Yes, pay them',
     body: [
-      'Pay the flat per-minute rate for the scheduled time, the same rate as everyone else.',
-      'Pay in full if the session ends early, if they stop partway, or if it can’t happen because of a problem on your side. Payment never depends on what they say.',
-      'Pay the same day if you can, and within 2 business days at most.',
+      'Pay them for their time. Payment never depends on what they say.',
+      'How much to pay, when, and what to do if a session ends early or can’t happen are in the compensation guide.',
     ],
+    guide: true,
   },
 };
+const GUIDE = 'https://docs.google.com/document/d/1tgjk0OCSuor5l-68J5M6APq59S-r8-z6ugjihxsh4xU/edit?tab=t.0';
 const total = STEPS.length;
 ---
 
@@ -108,6 +110,7 @@ const total = STEPS.length;
       <p class="pc-progress">Result</p>
       <h3 class="pc-question" id={`pc-r-${key}`} tabindex="-1">{r.title}</h3>
       {r.body.map((b) => <p>{b}</p>)}
+      {r.guide && <p>Our team: see the <a href={GUIDE}>internal compensation process guide</a>. It’s only available to people in our organization.</p>}
     </section>
   ))}
 
